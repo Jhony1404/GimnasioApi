@@ -1,0 +1,22 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+*.log
+TestResults/
+publish/
+*.swp
+.DS_Store
+Thumbs.db
+
+## Secretos locales (no subir)
+appsettings.Local.json
+*.env

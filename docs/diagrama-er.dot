@@ -1,0 +1,123 @@
+digraph ER {
+  graph [rankdir=LR, splines=spline, nodesep=0.6, ranksep=1.0, fontname="Helvetica", bgcolor="white", pad=0.3];
+  node  [shape=plain, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555", arrowhead=crow, arrowtail=tee, dir=both];
+
+  Roles [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#2F4B7C"><font color="white"><b>Roles</b></font></td></tr>
+    <tr><td align="left">PK RoleId INT</td></tr>
+    <tr><td align="left">Name NVARCHAR(50) UQ</td></tr>
+    <tr><td align="left">NormalizedName NVARCHAR(50) UQ</td></tr>
+    <tr><td align="left">IsActive BIT</td></tr>
+    <tr><td align="left">CreatedAt DATETIME2</td></tr></table>>];
+
+  Users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#2F4B7C"><font color="white"><b>Users</b></font></td></tr>
+    <tr><td align="left">PK UserId INT</td></tr>
+    <tr><td align="left">UserName NVARCHAR(100) UQ</td></tr>
+    <tr><td align="left">Email NVARCHAR(256) UQ</td></tr>
+    <tr><td align="left">PasswordHash NVARCHAR(512)</td></tr>
+    <tr><td align="left">PhoneNumber NVARCHAR(25)</td></tr>
+    <tr><td align="left">IsActive BIT</td></tr>
+    <tr><td align="left">LastLoginAt / CreatedAt / UpdatedAt</td></tr></table>>];
+
+  UserRoles [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#665191"><font color="white"><b>UserRoles</b></font></td></tr>
+    <tr><td align="left">PK FK UserId INT</td></tr>
+    <tr><td align="left">PK FK RoleId INT</td></tr>
+    <tr><td align="left">AssignedAt DATETIME2</td></tr></table>>];
+
+  Entrenadores [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#A05195"><font color="white"><b>Entrenadores</b></font></td></tr>
+    <tr><td align="left">PK EntrenadorId INT</td></tr>
+    <tr><td align="left">FK UserId INT UQ (1:1)</td></tr>
+    <tr><td align="left">Especialidad NVARCHAR(120)</td></tr>
+    <tr><td align="left">Certificaciones NVARCHAR(250)</td></tr>
+    <tr><td align="left">FechaIngreso DATE</td></tr>
+    <tr><td align="left">IsActive BIT</td></tr></table>>];
+
+  Socios [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#A05195"><font color="white"><b>Socios</b></font></td></tr>
+    <tr><td align="left">PK SocioId INT</td></tr>
+    <tr><td align="left">FK UserId INT UQ (1:1)</td></tr>
+    <tr><td align="left">FechaNacimiento DATE</td></tr>
+    <tr><td align="left">Genero CHAR(1) M/F/O</td></tr>
+    <tr><td align="left">AlturaCm / PesoKg DECIMAL</td></tr>
+    <tr><td align="left">EmergenciaNombre / Telefono</td></tr>
+    <tr><td align="left">FechaRegistro DATE</td></tr>
+    <tr><td align="left">IsActive BIT</td></tr></table>>];
+
+  SocioEntrenador [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#665191"><font color="white"><b>SocioEntrenador</b></font></td></tr>
+    <tr><td align="left">PK FK SocioId INT</td></tr>
+    <tr><td align="left">PK FK EntrenadorId INT</td></tr>
+    <tr><td align="left">FechaAsignacion DATE</td></tr>
+    <tr><td align="left">Activo BIT</td></tr></table>>];
+
+  Membresias [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#D45087"><font color="white"><b>Membresias</b></font></td></tr>
+    <tr><td align="left">PK MembresiaId INT</td></tr>
+    <tr><td align="left">Nombre NVARCHAR(100) UQ</td></tr>
+    <tr><td align="left">Descripcion NVARCHAR(300)</td></tr>
+    <tr><td align="left">DuracionDias INT &gt; 0</td></tr>
+    <tr><td align="left">Precio DECIMAL(10,2)</td></tr>
+    <tr><td align="left">EsRenovable / IsActive BIT</td></tr></table>>];
+
+  SocioMembresia [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#D45087"><font color="white"><b>SocioMembresia</b></font></td></tr>
+    <tr><td align="left">PK SocioMembresiaId INT</td></tr>
+    <tr><td align="left">FK SocioId INT</td></tr>
+    <tr><td align="left">FK MembresiaId INT</td></tr>
+    <tr><td align="left">FechaInicio / FechaFin DATE</td></tr>
+    <tr><td align="left">Estado ACTIVA|VENCIDA|PAUSADA|CANCELADA</td></tr>
+    <tr><td align="left">MontoPagado DECIMAL(10,2)</td></tr></table>>];
+
+  Asistencias [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#F95D6A"><font color="white"><b>Asistencias</b></font></td></tr>
+    <tr><td align="left">PK AsistenciaId INT</td></tr>
+    <tr><td align="left">FK SocioId INT</td></tr>
+    <tr><td align="left">FechaHoraEntrada DATETIME2</td></tr>
+    <tr><td align="left">FechaHoraSalida DATETIME2 NULL</td></tr>
+    <tr><td align="left">Observaciones NVARCHAR(300)</td></tr>
+    <tr><td align="left">FK RegistradaPorUserId INT NULL</td></tr></table>>];
+
+  Rutinas [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#FF7C43"><font color="white"><b>Rutinas</b></font></td></tr>
+    <tr><td align="left">PK RutinaId INT</td></tr>
+    <tr><td align="left">FK SocioId INT</td></tr>
+    <tr><td align="left">FK EntrenadorId INT NULL</td></tr>
+    <tr><td align="left">Nombre / Objetivo</td></tr>
+    <tr><td align="left">FechaInicio / FechaFin DATE</td></tr>
+    <tr><td align="left">Activa BIT</td></tr></table>>];
+
+  RutinaEjercicios [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#665191"><font color="white"><b>RutinaEjercicios</b></font></td></tr>
+    <tr><td align="left">PK FK RutinaId INT</td></tr>
+    <tr><td align="left">PK FK EjercicioId INT</td></tr>
+    <tr><td align="left">Orden / Series / Repeticiones</td></tr>
+    <tr><td align="left">PesoObjetivoKg DECIMAL(6,2)</td></tr>
+    <tr><td align="left">Duracion / DescansoSegundos</td></tr></table>>];
+
+  Ejercicios [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#FF7C43"><font color="white"><b>Ejercicios</b></font></td></tr>
+    <tr><td align="left">PK EjercicioId INT</td></tr>
+    <tr><td align="left">Nombre NVARCHAR(120) UQ</td></tr>
+    <tr><td align="left">Descripcion NVARCHAR(400)</td></tr>
+    <tr><td align="left">GrupoMuscular NVARCHAR(60)</td></tr>
+    <tr><td align="left">IsActive BIT</td></tr></table>>];
+
+  Users -> UserRoles [label="1:N"];
+  Roles -> UserRoles [label="1:N"];
+  Users -> Entrenadores [arrowhead=tee, label="1:1"];
+  Users -> Socios [arrowhead=tee, label="1:1"];
+  Users -> Asistencias [label="registra 1:N", style=dashed];
+  Socios -> SocioEntrenador [label="1:N"];
+  Entrenadores -> SocioEntrenador [label="1:N"];
+  Socios -> SocioMembresia [label="1:N"];
+  Membresias -> SocioMembresia [label="1:N"];
+  Socios -> Asistencias [label="1:N"];
+  Socios -> Rutinas [label="1:N"];
+  Entrenadores -> Rutinas [label="1:N", style=dashed];
+  Rutinas -> RutinaEjercicios [label="1:N"];
+  Ejercicios -> RutinaEjercicios [label="1:N"];
+}
